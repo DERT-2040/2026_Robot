@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'Robot_Control'.
  *
- * Model version                  : 7.10
+ * Model version                  : 7.11
  * Simulink Coder version         : 26.1 (R2026a) 20-Nov-2025
- * C/C++ source code generated on : Sat Nov 14 11:54:38 2026
+ * C/C++ source code generated on : Sun Nov 22 15:34:08 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -2115,18 +2115,18 @@ void Robot_Control_step(void)
      */
     rtb_Modulation_Drv = 0.09512492197250398 * rtb_Saturation_h;
     Robot_Control_B.Product3[0] = rtb_Modulation_Drv;
-    Robot_Control_B.Product3[1] = 6.209845451961181E-17 * rtb_Saturation_h;
-    Robot_Control_B.Product3[0] += -2.0399807945617856E-17 * rtb_Subtract_e;
-    Robot_Control_B.Product3[1] += 0.09512492197250422 * rtb_Subtract_e;
+    Robot_Control_B.Product3[1] = 6.312243065268747E-17 * rtb_Saturation_h;
+    Robot_Control_B.Product3[0] += -2.0106696766772054E-17 * rtb_Subtract_e;
+    Robot_Control_B.Product3[1] += 0.09512492197250409 * rtb_Subtract_e;
 
     /* Product: '<S62>/Product2' incorporates:
      *  Constant: '<S74>/Constant1'
      *  Sum: '<S62>/Add1'
      */
     Robot_Control_B.Product2[0] = rtb_Modulation_Drv;
-    Robot_Control_B.Product2[1] = 2.580507006221294E-17 * rtb_Saturation_h;
-    Robot_Control_B.Product2[0] += 2.5805070062212937E-17 * rtb_Subtract_e;
-    Robot_Control_B.Product2[1] += 0.09512492197250424 * rtb_Subtract_e;
+    Robot_Control_B.Product2[1] = 2.5937684562627346E-17 * rtb_Saturation_h;
+    Robot_Control_B.Product2[0] += 2.5937684562627346E-17 * rtb_Subtract_e;
+    Robot_Control_B.Product2[1] += 0.09512492197250406 * rtb_Subtract_e;
   } else if (Robot_Control_DW.MeasurementUpdate_MODE) {
     /* Disable for Product: '<S80>/Product3' incorporates:
      *  Outport: '<S80>/L*(y[k]-yhat[k|k-1])'
@@ -5898,10 +5898,10 @@ void Robot_Control_step(void)
 
   /* Sum: '<S336>/Sum' incorporates:
    *  Gain: '<S336>/Gain'
-   *  Inport: '<Root>/Xbox_Driver_Stick_Left_X'
+   *  Inport: '<Root>/Xbox_Driver_Stick_Left_Y'
    *  UnitDelay: '<S336>/Unit Delay'
    */
-  rtb_Add_f1 = (Gamepad_Roll_Gain * Robot_Control_U.Xbox_Driver_Stick_Left_X) +
+  rtb_Add_f1 = (Gamepad_Roll_Gain * Robot_Control_U.Xbox_Driver_Stick_Left_Y) +
     Robot_Control_B.Desired_Roll_Angle;
 
   /* Saturate: '<S336>/Saturation' */
@@ -5920,10 +5920,10 @@ void Robot_Control_step(void)
 
   /* Sum: '<S337>/Sum' incorporates:
    *  Gain: '<S337>/Gain'
-   *  Inport: '<Root>/Xbox_Driver_Stick_Right_X'
+   *  Inport: '<Root>/Xbox_Driver_Stick_Right_Y'
    *  UnitDelay: '<S337>/Unit Delay'
    */
-  rtb_Add_f1 = (Gamepad_Pitch_Gain * Robot_Control_U.Xbox_Driver_Stick_Right_X)
+  rtb_Add_f1 = (Gamepad_Pitch_Gain * Robot_Control_U.Xbox_Driver_Stick_Right_Y)
     + Robot_Control_B.Desired_Pitch_Angle;
 
   /* Saturate: '<S337>/Saturation' */
