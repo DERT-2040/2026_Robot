@@ -5,8 +5,8 @@
 #include "Robot_Control_ert_rtw\Robot_Control.h"
 #include "DertLib/include/Component.h"
 //frc
-#include <frc/GenericHID.h>
-#include <frc/XboxController.h>
+#include <wpi/driverstation/Gamepad.hpp>
+#include <wpi/driverstation/XboxController.hpp>
 
 namespace nsHID = Constants::HID;
 
@@ -37,11 +37,11 @@ private:
      *    9: Left Joystick
      *    10: Right Joystick
      */
-    frc::GenericHID m_Gamepad{nsHID::k_Gamepad_Port};
+    wpi::Gamepad m_Gamepad{nsHID::k_Gamepad_Port};
 
     /**
      *Xbox Controller for the driver of the robot
      */
-    frc::XboxController m_DriverXbox{nsHID::k_DriverXbox_Port};
+    wpi::XboxController m_DriverXbox{nsHID::k_DriverXbox_Port};
 
 };

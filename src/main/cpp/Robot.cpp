@@ -1,7 +1,7 @@
 //local
 #include "include/Robot.h"
 
-void Robot::RobotInit()
+Robot::Robot()
 {
   Robot_Control_U.GameState = -1;
 
@@ -39,7 +39,7 @@ void Robot::RobotInit()
 void Robot::DisabledInit()   {Robot_Control_U.GameState = 0; Odometry_U.GameState = 0;}
 void Robot::AutonomousInit() {Robot_Control_U.GameState = 1; Odometry_U.GameState = 1;}
 void Robot::TeleopInit()     {Robot_Control_U.GameState = 2; Odometry_U.GameState = 2;}
-void Robot::TestInit()       {Robot_Control_U.GameState = 3; Odometry_U.GameState = 3;}
+void Robot::UtilityInit()       {Robot_Control_U.GameState = 3; Odometry_U.GameState = 3;}
 void Robot::SimulationInit() {Robot_Control_U.GameState = 4; Odometry_U.GameState = 4;}
 
 void Robot::RobotPeriodic() 
@@ -84,9 +84,9 @@ void Robot::Robot_Control_to_Odometry_Feedback()
   Odometry_U.Auto_Initial_Gyro_Angle = Robot_Control_Y.Auto_Initial_Gyro_Angle;
 }
 
-#ifndef RUNNING_FRC_TESTS
+#ifndef RUNNING_WPILIB_TESTS
 int main() 
 {
-  return frc::StartRobot<Robot>();
+  return wpi::StartRobot<Robot>();
 }
 #endif

@@ -3,19 +3,19 @@
 
 void FMSInfo::PreStepCallback()
 {
-	gameData = frc::DriverStation::GetGameSpecificMessage();
-	Robot_Control_U.MatchTime = frc::DriverStation::GetMatchTime().value();
+	gameData = wpi::MatchState::GetGameData();
+	Robot_Control_U.MatchTime = wpi::MatchState::GetMatchTime().value();
 
-	if(gameData.length() > 0) 
+	if(gameData.has_value() && gameData->length() > 0) 
 	{
-		switch (gameData[0])
+		switch (gameData.value()[0])
 		{
 		case 'B' :
-		Robot_Control_U.IsBlueInactiveFirst = 1;
-		break;
+		Robot_Control_U.IsBlueInactiveFirst = 1; break;
+		
 		case 'R' :
-		Robot_Control_U.IsBlueInactiveFirst = 0;
-		break;
+		Robot_Control_U.IsBlueInactiveFirst = 0; break;
+		
 		default :
 		//This is corrupt data
 		break;
@@ -28,8 +28,18 @@ void FMSInfo::PreStepCallback()
 
 	if(hasIntChanged(static_cast<int>(Robot_Control_U.GameState), previous))
 	{
-		if(frc::DriverStation::GetAlliance().has_value())
-			Robot_Control_U.IsBlueAlliance = frc::DriverStation::GetAlliance().value();
+		if(wpi::MatchState::GetAlliance().has_value())
+			switch(wpi::MatchState::GetAlliance().value())
+			{
+				case wpi::Alliance::RED:
+					Robot_Control_U.IsBlueAlliance = 0; break;
+
+				case wpi::Alliance::BLUE: 
+					Robot_Control_U.IsBlueAlliance = 1; break;
+
+				default:
+					THROW_ERROR("Alliance value neither RED or BLUE");
+			}
 		else
 			Robot_Control_U.IsBlueAlliance = 1;
 		

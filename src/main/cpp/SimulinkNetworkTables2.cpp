@@ -5,38 +5,38 @@
  
 SimulinkNetworkTables2::SimulinkNetworkTables2()
 {
-    nt::NetworkTableInstance NTinst = nt::NetworkTableInstance::GetDefault();
+    wpi::nt::NetworkTableInstance NTinst = wpi::nt::NetworkTableInstance::GetDefault();
     auto NTtable_Tune = NTinst.GetTable("Simulink Tunable Params");
     auto NTtable_Inport = NTinst.GetTable("Simulink Top Level Ports");
     auto NTtable_Outport = NTinst.GetTable("Simulink Top Level Ports");
     auto NTtable_TPoint = NTinst.GetTable("Simulink Test Points");
  
     P__Gyro_Calibration_Default__Entry = NTtable_Tune->GetEntry("Gyro_Calibration_Default");
-    NTinst.AddListener(P__Gyro_Calibration_Default__Entry, nt::EventFlags::kValueAll, [] (const nt::Event& event) {Gyro_Calibration_Default = event.GetValueEventData()->value.GetDouble();});
+    NTinst.AddListener(P__Gyro_Calibration_Default__Entry, wpi::nt::EventFlags::VALUE_ALL, [] (const wpi::nt::Event& event) {Gyro_Calibration_Default = event.GetValueEventData()->value.GetDouble();});
     P__Gyro_Calibration_Default__Entry.SetDouble(0);
  
     P__Gyro_Calibration_Reset_Flag__Entry = NTtable_Tune->GetEntry("Gyro_Calibration_Reset_Flag");
-    NTinst.AddListener(P__Gyro_Calibration_Reset_Flag__Entry, nt::EventFlags::kValueAll, [] (const nt::Event& event) {Gyro_Calibration_Reset_Flag = event.GetValueEventData()->value.GetDouble();});
+    NTinst.AddListener(P__Gyro_Calibration_Reset_Flag__Entry, wpi::nt::EventFlags::VALUE_ALL, [] (const wpi::nt::Event& event) {Gyro_Calibration_Reset_Flag = event.GetValueEventData()->value.GetDouble();});
     P__Gyro_Calibration_Reset_Flag__Entry.SetDouble(0);
  
     P__Odometry_IC_X__Entry = NTtable_Tune->GetEntry("Odometry_IC_X");
-    NTinst.AddListener(P__Odometry_IC_X__Entry, nt::EventFlags::kValueAll, [] (const nt::Event& event) {Odometry_IC_X = event.GetValueEventData()->value.GetDouble();});
+    NTinst.AddListener(P__Odometry_IC_X__Entry, wpi::nt::EventFlags::VALUE_ALL, [] (const wpi::nt::Event& event) {Odometry_IC_X = event.GetValueEventData()->value.GetDouble();});
     P__Odometry_IC_X__Entry.SetDouble(0);
  
     P__Odometry_IC_Y__Entry = NTtable_Tune->GetEntry("Odometry_IC_Y");
-    NTinst.AddListener(P__Odometry_IC_Y__Entry, nt::EventFlags::kValueAll, [] (const nt::Event& event) {Odometry_IC_Y = event.GetValueEventData()->value.GetDouble();});
+    NTinst.AddListener(P__Odometry_IC_Y__Entry, wpi::nt::EventFlags::VALUE_ALL, [] (const wpi::nt::Event& event) {Odometry_IC_Y = event.GetValueEventData()->value.GetDouble();});
     P__Odometry_IC_Y__Entry.SetDouble(0);
  
     P__Odometry_Reset_IC__Entry = NTtable_Tune->GetEntry("Odometry_Reset_IC");
-    NTinst.AddListener(P__Odometry_Reset_IC__Entry, nt::EventFlags::kValueAll, [] (const nt::Event& event) {Odometry_Reset_IC = event.GetValueEventData()->value.GetDouble();});
+    NTinst.AddListener(P__Odometry_Reset_IC__Entry, wpi::nt::EventFlags::VALUE_ALL, [] (const wpi::nt::Event& event) {Odometry_Reset_IC = event.GetValueEventData()->value.GetDouble();});
     P__Odometry_Reset_IC__Entry.SetDouble(0);
  
     P__Odometry_X_Y_TEAR__Entry = NTtable_Tune->GetEntry("Odometry_X_Y_TEAR");
-    NTinst.AddListener(P__Odometry_X_Y_TEAR__Entry, nt::EventFlags::kValueAll, [] (const nt::Event& event) {Odometry_X_Y_TEAR = event.GetValueEventData()->value.GetDouble();});
+    NTinst.AddListener(P__Odometry_X_Y_TEAR__Entry, wpi::nt::EventFlags::VALUE_ALL, [] (const wpi::nt::Event& event) {Odometry_X_Y_TEAR = event.GetValueEventData()->value.GetDouble();});
     P__Odometry_X_Y_TEAR__Entry.SetDouble(0);
  
     P__RobotMaxV_GyroReset__Entry = NTtable_Tune->GetEntry("RobotMaxV_GyroReset");
-    NTinst.AddListener(P__RobotMaxV_GyroReset__Entry, nt::EventFlags::kValueAll, [] (const nt::Event& event) {RobotMaxV_GyroReset = event.GetValueEventData()->value.GetDouble();});
+    NTinst.AddListener(P__RobotMaxV_GyroReset__Entry, wpi::nt::EventFlags::VALUE_ALL, [] (const wpi::nt::Event& event) {RobotMaxV_GyroReset = event.GetValueEventData()->value.GetDouble();});
     P__RobotMaxV_GyroReset__Entry.SetDouble(0.1);
  
 // Inports

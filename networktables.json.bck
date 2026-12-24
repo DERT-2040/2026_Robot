@@ -1,0 +1,26 @@
+[
+  {
+    "name": "\/Preferences\/FrontLeftWheelOffset",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/FrontRightWheelOffset",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/BackLeftWheelOffset",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/BackRightWheelOffset",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  }
+]

@@ -1,4 +1,6 @@
 #pragma once
+// #define DISABLE_DEBUG_TRACER
+
 
 //local
 #include "Robot_Control_ert_rtw\Robot_Control.h"
@@ -12,26 +14,29 @@
 #include "include/SwerveDrive.h"
 #include "include/SimulinkNetworkTables1.h"
 #include "include/SimulinkNetworkTables2.h"
-#include "include/Limelight.h"
+// #include "include/Limelight.h"
 #include "include/FMSInfo.h"
 #include "include/Rebuilt2026.h"
 
 //frc
-#include <frc/TimedRobot.h>
-#include <frc/DriverStation.h>
+#include <wpi/framework/TimedRobot.hpp>
+#include "wpi/driverstation/MatchState.hpp"
+#include "wpi/driverstation/RobotState.hpp"
+#include "wpi/driverstation/Alliance.hpp"
+#include "wpi/driverstation/MatchType.hpp"
 
 //std
 #include <iostream>
 
-class Robot : public frc::TimedRobot {
+class Robot : public wpi::TimedRobot {
  public:
   /** Runs once when robot turns on */
-  void RobotInit()      override;
+  Robot();
   /** The following code runs once when its mode is enabledd */
   void AutonomousInit() override;
   void TeleopInit()     override;
   void DisabledInit()   override;
-  void TestInit()       override;
+  void UtilityInit()       override;
   void SimulationInit() override;
 
   /** Runs every 20ms regardless of what mode the robot is in */
@@ -39,7 +44,7 @@ class Robot : public frc::TimedRobot {
   void AutonomousPeriodic() override {};
   void TeleopPeriodic()     override {};
   void DisabledPeriodic()   override {};
-  void TestPeriodic()       override {};
+  void UtilityPeriodic()       override {};
   void SimulationPeriodic() override {};
 
 private:
@@ -68,7 +73,7 @@ private:
    */
 
   /** Monitor code execution time */
-  frc::Tracer m_Tracer{};
+  wpi::Tracer m_Tracer{};
 
   /** Component Object for Human Input Devices */
   HIDs m_HIDs;
@@ -77,7 +82,7 @@ private:
   IMU m_IMU;
   
   /** Component Object for Limelight Vision */
-  Limelight m_Limelight;
+  // Limelight m_Limelight;
 
   /** Component Object for all Swerve Drive objects such as sensors and motors*/
   SwerveDrive m_SwerveDrive;

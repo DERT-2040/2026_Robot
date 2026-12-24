@@ -4,7 +4,7 @@
 #include <memory>
 
 //FRC
-//#include <frc/AddressableLED.h>
+//#include <wpi/hardware/led/AddressableLED.hpp>
 
 //local
 #include "DertLib/include/SparkMaxMotor.h"
@@ -12,7 +12,6 @@
 #include "DertLib/include/CANBus.h"
 #include "Robot_Control_ert_rtw/Robot_Control.h"
 #include "Odometry_ert_rtw/Odometry.h"
-#include "LimelightHelpers.h"
 
 using namespace dlib;
 
@@ -131,29 +130,29 @@ namespace Constants
         static constexpr int k_Pigeon2_Device_ID = 5;
     };
 
-    namespace Limelight
-    {
-        static const LimeLightCameraCreateInfo CameraOneCreateInfo
-        {
-            "limelight-one", // Limelight Name - REAR FACING
-            -0.230,   // X+ (Forward): Towards the front of the robot (in meters).
-            0.273, // Y+ (Right): Towards the right side of the robot (in meters).
-            0.441,  // Z+ (Up): Towards the top of the robot (in meters).
-            0,             // Roll (degrees)
-            28,              // Pitch (degrees)
-            180              // Yaw (degrees)
-        };
-        static const LimeLightCameraCreateInfo CameraTwoCreateInfo
-        {
-            "limelight-two", // Limelight Name - FRONT FACING
-            -0.103,   // X+ (Forward): Towards the front of the robot (in meters).
-            0.273,   // Y+ (Right): Towards the right side of the robot (in meters).
-            0.503,   // Z+ (Up): Towards the top of the robot (in meters).
-            90,             // Roll (degrees)
-            41,             // Pitch (degrees)
-            0              // Yaw (degrees)
-        };
-    };
+    // namespace Limelight
+    // {
+    //     static const LimeLightCameraCreateInfo CameraOneCreateInfo
+    //     {
+    //         "limelight-one", // Limelight Name - REAR FACING
+    //         -0.230,   // X+ (Forward): Towards the front of the robot (in meters).
+    //         0.273, // Y+ (Right): Towards the right side of the robot (in meters).
+    //         0.441,  // Z+ (Up): Towards the top of the robot (in meters).
+    //         0,             // Roll (degrees)
+    //         28,              // Pitch (degrees)
+    //         180              // Yaw (degrees)
+    //     };
+    //     static const LimeLightCameraCreateInfo CameraTwoCreateInfo
+    //     {
+    //         "limelight-two", // Limelight Name - FRONT FACING
+    //         -0.103,   // X+ (Forward): Towards the front of the robot (in meters).
+    //         0.273,   // Y+ (Right): Towards the right side of the robot (in meters).
+    //         0.503,   // Z+ (Up): Towards the top of the robot (in meters).
+    //         90,             // Roll (degrees)
+    //         41,             // Pitch (degrees)
+    //         0              // Yaw (degrees)
+    //     };
+    // };
 // Desired_Shooter_FF_DC
     namespace ShooterCreateInfo
     {

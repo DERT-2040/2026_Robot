@@ -1,7 +1,7 @@
 /*
- * Sponsored License - for use in support of a program or activity
- * sponsored by MathWorks.  Not for government, commercial or other
- * non-sponsored organizational use.
+ * Academic License - for use in teaching, academic research, and meeting
+ * course requirements at degree granting institutions only.  Not for
+ * government, commercial, or other organizational use.
  *
  * File: Robot_Control.c
  *
@@ -9,7 +9,7 @@
  *
  * Model version                  : 7.1
  * Simulink Coder version         : 26.1 (R2026a) 20-Nov-2025
- * C/C++ source code generated on : Thu Oct 29 00:21:41 2026
+ * C/C++ source code generated on : Thu Dec 24 17:15:16 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -3266,20 +3266,20 @@ void Robot_Control_step(void)
      *  Constant: '<S122>/Constant'
      *  Product: '<S110>/Product2'
      */
-    rtb_Switch1_c = 0.09512492197250398 * rtb_Switch1_e;
-    Robot_Control_B.Product3[0] = rtb_Switch1_c;
-    Robot_Control_B.Product3[1] = 6.209845451961181E-17 * rtb_Switch1_e;
-    Robot_Control_B.Product3[0] += -2.0399807945617856E-17 * rtb_Switch2_n;
-    Robot_Control_B.Product3[1] += 0.09512492197250422 * rtb_Switch2_n;
+    Robot_Control_B.Product3[0] = 0.095124921972504 * rtb_Switch1_e;
+    Robot_Control_B.Product3[1] = 6.761722170047584E-17 * rtb_Switch1_e;
+    Robot_Control_B.Product3[0] += -3.58453187256111E-17 * rtb_Switch2_n;
+    rtb_Switch1_c = 0.09512492197250415 * rtb_Switch2_n;
+    Robot_Control_B.Product3[1] += rtb_Switch1_c;
 
     /* Product: '<S110>/Product2' incorporates:
      *  Constant: '<S122>/Constant1'
      *  Sum: '<S110>/Add1'
      */
-    Robot_Control_B.Product2[0] = rtb_Switch1_c;
-    Robot_Control_B.Product2[1] = 2.580507006221294E-17 * rtb_Switch1_e;
-    Robot_Control_B.Product2[0] += 2.5805070062212937E-17 * rtb_Switch2_n;
-    Robot_Control_B.Product2[1] += 0.09512492197250424 * rtb_Switch2_n;
+    Robot_Control_B.Product2[0] = 0.09512492197250404 * rtb_Switch1_e;
+    Robot_Control_B.Product2[1] = 1.9288199882705987E-17 * rtb_Switch1_e;
+    Robot_Control_B.Product2[0] += 1.9288199882705987E-17 * rtb_Switch2_n;
+    Robot_Control_B.Product2[1] += rtb_Switch1_c;
   } else if (Robot_Control_DW.MeasurementUpdate_MODE) {
     /* Disable for Product: '<S128>/Product3' incorporates:
      *  Outport: '<S128>/L*(y[k]-yhat[k|k-1])'

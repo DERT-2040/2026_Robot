@@ -6,14 +6,13 @@
 #include "DertLib/include/TalonFX/TalonFXMotorGroup.h"
 #include "Robot_Control_ert_rtw/Robot_Control.h"
 #include "Odometry_ert_rtw/Odometry.h"
+
 //frc
-#include <frc/DutyCycleEncoder.h>
-#include <frc/Preferences.h>
-#include <frc/smartdashboard/SmartDashboard.h> 
+#include <wpi/hardware/rotation/DutyCycleEncoder.hpp>
+#include <wpi/preferences/Preferences.hpp>
+
 //ctr
 #include <ctre/phoenix6/CANcoder.hpp>
-//etc
-#include <frc/smartdashboard/SmartDashboard.h>
 
 namespace nsDrive = Constants::SwerveMotorsCreateInfo::Drive;
 namespace nsSteer = Constants::SwerveMotorsCreateInfo::Steer;

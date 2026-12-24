@@ -1,7 +1,7 @@
 /*
- * Sponsored License - for use in support of a program or activity
- * sponsored by MathWorks.  Not for government, commercial or other
- * non-sponsored organizational use.
+ * Academic License - for use in teaching, academic research, and meeting
+ * course requirements at degree granting institutions only.  Not for
+ * government, commercial, or other organizational use.
  *
  * File: rtmodel.h
  *
@@ -9,7 +9,7 @@
  *
  * Model version                  : 2.438
  * Simulink Coder version         : 26.1 (R2026a) 20-Nov-2025
- * C/C++ source code generated on : Wed Jun  3 21:14:52 2026
+ * C/C++ source code generated on : Thu Dec 24 17:12:28 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7

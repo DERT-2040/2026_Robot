@@ -138,34 +138,34 @@ Rebuilt_Shoot_Gyro_Err_7 = 10;
     plot_tof      = [Rebuilt_Shoot_TOF_0 Rebuilt_Shoot_TOF_1 Rebuilt_Shoot_TOF_2 Rebuilt_Shoot_TOF_3 Rebuilt_Shoot_TOF_4 Rebuilt_Shoot_TOF_5 Rebuilt_Shoot_TOF_6 Rebuilt_Shoot_TOF_7];
     plot_gyro_err = [Rebuilt_Shoot_Gyro_Err_0 Rebuilt_Shoot_Gyro_Err_1 Rebuilt_Shoot_Gyro_Err_2 Rebuilt_Shoot_Gyro_Err_3 Rebuilt_Shoot_Gyro_Err_4 Rebuilt_Shoot_Gyro_Err_5 Rebuilt_Shoot_Gyro_Err_6 Rebuilt_Shoot_Gyro_Err_7];
     
-    figure(1)
-    subplot(2,2,1), hold off
-    plot(plot_dist,plot_shooter_i,'-^')
-    hold on
-    plot(plot_dist,plot_shooter,'-o')
-    xlabel('Shot Distance (m)')
-    ylabel('Shooter Speed (rpm)')
-    grid on
-    legend('Initial','Final','Location','northwest')
-    
-    subplot(2,2,2)
-    plot(plot_dist,plot_hood,'-o')
-    xlabel('Shot Distance (m)')
-    ylabel('Hood Position (pwm)')
-    grid on
-    
-    subplot(2,2,3)
-    plot(plot_dist,plot_tof,'-o')
-    xlabel('Shot Distance (m)')
-    ylabel('Time of Flight (sec)')
-    grid on
-    
-    subplot(2,2,4)
-    plot(plot_dist,plot_gyro_err,'-o')
-    xlabel('Shot Distance (m)')
-    ylabel('Allowed Gyro Error (deg)')
-    grid on
-    
+    % figure(1)
+    % subplot(2,2,1), hold off
+    % plot(plot_dist,plot_shooter_i,'-^')
+    % hold on
+    % plot(plot_dist,plot_shooter,'-o')
+    % xlabel('Shot Distance (m)')
+    % ylabel('Shooter Speed (rpm)')
+    % grid on
+    % legend('Initial','Final','Location','northwest')
+    % 
+    % subplot(2,2,2)
+    % plot(plot_dist,plot_hood,'-o')
+    % xlabel('Shot Distance (m)')
+    % ylabel('Hood Position (pwm)')
+    % grid on
+    % 
+    % subplot(2,2,3)
+    % plot(plot_dist,plot_tof,'-o')
+    % xlabel('Shot Distance (m)')
+    % ylabel('Time of Flight (sec)')
+    % grid on
+    % 
+    % subplot(2,2,4)
+    % plot(plot_dist,plot_gyro_err,'-o')
+    % xlabel('Shot Distance (m)')
+    % ylabel('Allowed Gyro Error (deg)')
+    % grid on
+    % 
     % need to clear from workspace so not included in code generation
     clear plot_dist plot_shooter plot_hood plot_tof plot_gyro_err
 

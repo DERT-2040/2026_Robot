@@ -6,7 +6,11 @@
 #include "Odometry_ert_rtw/Odometry.h"
 
 //frc
-#include <frc/DriverStation.h>
+#include "wpi/driverstation/MatchState.hpp"
+#include "wpi/driverstation/RobotState.hpp"
+#include "wpi/driverstation/Alliance.hpp"
+#include "wpi/driverstation/MatchType.hpp"
+
 
 class FMSInfo : public dlib::Component
 {
@@ -18,5 +22,5 @@ public:
 private:
 	bool hasIntChanged(int current, int& previous);
 	int previous = -1; 
-	std::string gameData;
+	std::optional<std::string> gameData;
 };

@@ -8,8 +8,8 @@
 #include "DertLib/include/Chooser.h"
 
 //FRC
-#include <frc/Servo.h>
-#include <frc/DutyCycleEncoder.h>
+// #include <wpi/hardware/servo/Servo.hpp>
+#include <wpi/hardware/rotation/DutyCycleEncoder.hpp>
 
 namespace nsShooter = Constants::ShooterCreateInfo;
 namespace nsFeeder = Constants::FeederCreateInfo;
@@ -28,8 +28,8 @@ public:
 
 private:
   // Servos for hood linear actuator  
-  frc::Servo HoodServo_Left{nsHood::Hood_Servo_PWM_Left_ID};
-  frc::Servo HoodServo_Right{nsHood::Hood_Servo_PWM_Right_ID};
+  // wpi::Servo HoodServo_Left{nsHood::Hood_Servo_PWM_Left_ID};
+  // wpi::Servo HoodServo_Right{nsHood::Hood_Servo_PWM_Right_ID};
     dlib::TalonFX::TalonFXMotorGroup ShooterMotors
   {
     {
@@ -58,7 +58,7 @@ private:
     }
   };
 
-  frc::DutyCycleEncoder IntakeArmAngle
+  wpi::DutyCycleEncoder IntakeArmAngle
   {
     nsIntakeAngle::armThroughBoreEncoderID, 
     360, 
