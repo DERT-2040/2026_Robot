@@ -7,39 +7,11 @@
 %endfunction
 %function ChartDataMap(block, system) void
   %createrecord ChartDataElements {\
-    NumChartData   4 \
+    NumChartData   0 \
     ChartDataDefaults {\
       RecordType   "ChartData"\
       Dimensions   []\
       IsTestPoint  0\
-    }\
-    ChartData {\
-      Name         "Feeder_Loops_Shooting"\
-      Description  "ChartLocal"\
-      SFName       ""\
-      Path         "Feeder_Loops_Shooting"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_active_c2_Robot_Control"\
-      Description  "StateIsActive"\
-      SFName       ""\
-      Path         ""\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_c2_Robot_Control"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         ""\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_Shooting"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "Shooting"\
-      SrcLocation  ""\
     }\
   }
   %return ChartDataElements
