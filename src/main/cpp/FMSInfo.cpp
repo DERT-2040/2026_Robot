@@ -6,26 +6,6 @@ void FMSInfo::PreStepCallback()
 	gameData = wpi::MatchState::GetGameData();
 	Robot_Control_U.MatchTime = wpi::MatchState::GetMatchTime().value();
 
-	if(gameData.has_value() && gameData->length() > 0) 
-	{
-		switch (gameData.value()[0])
-		{
-		case 'B' :
-		Robot_Control_U.IsBlueInactiveFirst = 1; break;
-		
-		case 'R' :
-		Robot_Control_U.IsBlueInactiveFirst = 0; break;
-		
-		default :
-		//This is corrupt data
-		break;
-		}
-	}
-	else 
-	{
-		Robot_Control_U.IsBlueInactiveFirst = 0;
-	}
-
 	if(hasIntChanged(static_cast<int>(Robot_Control_U.GameState), previous))
 	{
 		if(wpi::MatchState::GetAlliance().has_value())

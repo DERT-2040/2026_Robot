@@ -3,6 +3,11 @@ plugins {
     id "google-test-test-suite"
     id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
+if (project.hasProperty('disableLocalMaven'))
+{
+    wpi.maven.useLocal = false
+}
+
 
 // Define my targets (Systemcore) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
@@ -83,6 +88,9 @@ model {
             wpi.cpp.deps.wpilib(it)
         }
     }
+    
+    
+
     testSuites {
         wpilibUserProgramCatch2Test(GoogleTestTestSuiteSpec) {
             testing $.components.wpilibUserProgram
