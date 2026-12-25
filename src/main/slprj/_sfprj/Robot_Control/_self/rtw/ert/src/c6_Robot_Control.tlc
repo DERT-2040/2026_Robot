@@ -7,11 +7,18 @@
 %endfunction
 %function ChartDataMap(block, system) void
   %createrecord ChartDataElements {\
-    NumChartData   4 \
+    NumChartData   3 \
     ChartDataDefaults {\
       RecordType   "ChartData"\
       Dimensions   []\
       IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "counter"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "counter"\
+      SrcLocation  ""\
     }\
     ChartData {\
       Name         "is_active_c6_Robot_Control"\
@@ -23,20 +30,6 @@
     ChartData {\
       Name         "is_c6_Robot_Control"\
       Description  "StateActiveChild"\
-      SFName       ""\
-      Path         ""\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_if_forward"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "if_forward"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "temporalCounter_i1"\
-      Description  "TemporalCounter"\
       SFName       ""\
       Path         ""\
       SrcLocation  ""\

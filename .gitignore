@@ -185,3 +185,45 @@ compile_commands.json
 
 # Eclipse generated file for annotation processors
 .factorypath
+
+# BELOW COPIED FROM SIMULINK PROJECT
+
+# Autosave files
+*.asv
+*.m~
+*.autosave
+*.slx.r*
+*.mdl.r*
+
+# Derived content-obscured files
+*.p
+
+# Compiled MEX files
+*.mex*
+
+# Packaged app and toolbox files
+*.mlappinstall
+*.mltbx
+
+# Deployable archives
+*.ctf
+
+# Generated helpsearch folders
+helpsearch*/
+
+# Code generation folders
+simulink/slprj/
+src/main/slprj/_sfprj/
+src/main/slprj/ert/Robot_Control/
+src/main/slprj/ert/Odometry/
+simulink/Unit_Tests/slprj/
+simulink/Unit_Tests/Catmull-Rom/slprj/
+simulink/Utilities/slprj/
+sccprj/
+codegen/
+
+# Cache files
+*.slxc
+
+# Cloud based storage dotfile
+.MATLABDriveTag
