@@ -36,11 +36,11 @@ Robot::Robot()
   4_ms,
   0_ms);
 }
-void Robot::DisabledInit()   {Robot_Control_U.GameState = 0; Odometry_U.GameState = 0;}
-void Robot::AutonomousInit() {Robot_Control_U.GameState = 1; Odometry_U.GameState = 1;}
-void Robot::TeleopInit()     {Robot_Control_U.GameState = 2; Odometry_U.GameState = 2;}
-void Robot::UtilityInit()       {Robot_Control_U.GameState = 3; Odometry_U.GameState = 3;}
-void Robot::SimulationInit() {Robot_Control_U.GameState = 4; Odometry_U.GameState = 4;}
+void Robot::DisabledStart()   {Robot_Control_U.GameState = 0; Odometry_U.GameState = 0;}
+void Robot::AutonomousStart() {Robot_Control_U.GameState = 1; Odometry_U.GameState = 1;}
+void Robot::TeleopStart()     {Robot_Control_U.GameState = 2; Odometry_U.GameState = 2;}
+void Robot::UtilityStart()       {Robot_Control_U.GameState = 3; Odometry_U.GameState = 3;}
+void Robot::SimulationStart() {Robot_Control_U.GameState = 4; Odometry_U.GameState = 4;}
 
 void Robot::RobotPeriodic() 
 {  

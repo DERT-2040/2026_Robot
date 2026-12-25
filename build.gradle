@@ -1,17 +1,14 @@
 plugins {
     id "cpp"
     id "google-test-test-suite"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
-if (project.hasProperty('disableLocalMaven'))
-{
-    wpi.maven.useLocal = false
-}
-// Define my targets (SystemCore) and artifacts (deployable files)
+
+// Define my targets (Systemcore) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             // Team number is loaded either from the .wpilib/wpilib_preferences.json
             // or from command line. If not found an exception will be thrown.
             // You can use getTeamOrDefault(team) instead of getTeamNumber if you
@@ -33,7 +30,7 @@ deploy {
                 wpilibStaticFileDeploy(getArtifactTypeClass('FileTreeArtifact')) {
                     files = project.fileTree('src/main/deploy')
                     directory = '/home/systemcore/deploy'
-                    deleteOldFiles = false // Change to true to delete files on SystemCore that no
+                    deleteOldFiles = false // Change to true to delete files on Systemcore that no
                                            // longer exist in deploy directory of this project
                 }
             }
@@ -44,7 +41,7 @@ deploy {
 def deployArtifact = deploy.targets.systemcore.artifacts.wpilibCpp
 
 // Set this to true to enable desktop support.
-def includeDesktopSupport = true
+def includeDesktopSupport = false
 
 // Set to true to run simulation in debug mode
 wpi.cpp.debugSimulation = false
@@ -64,7 +61,7 @@ model {
 
             sources.cpp {
                 source {
-                    srcDir 'src/main'   // already covers _sharedutils
+                    srcDir 'src/main'
                     include '**/*.cpp', '**/*.cc', '**/*.c'
                 }
                 exportedHeaders {

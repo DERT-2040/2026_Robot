@@ -33,11 +33,11 @@ class Robot : public wpi::TimedRobot {
   /** Runs once when robot turns on */
   Robot();
   /** The following code runs once when its mode is enabledd */
-  void AutonomousInit() override;
-  void TeleopInit()     override;
-  void DisabledInit()   override;
-  void UtilityInit()       override;
-  void SimulationInit() override;
+  void AutonomousStart() override;
+  void TeleopStart()     override;
+  void DisabledStart()   override;
+  void UtilityStart()       override;
+  void SimulationStart() override;
 
   /** Runs every 20ms regardless of what mode the robot is in */
   void RobotPeriodic()      override;
