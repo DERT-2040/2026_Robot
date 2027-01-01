@@ -13,6 +13,17 @@
 #include "Robot_Control_ert_rtw/Robot_Control.h"
 #include "Odometry_ert_rtw/Odometry.h"
 
+struct LimeLightCameraCreateInfo
+{
+    std::string LimelightName;
+    double ForwardOffset;
+    double SideOffset;
+    double HeightOffset;
+    double Roll;
+    double Pitch;
+    double Yaw;
+};
+
 using namespace dlib;
 
 namespace Constants
@@ -130,28 +141,30 @@ namespace Constants
         static constexpr int k_Pigeon2_Device_ID = 5;
     };
 
-    // namespace Limelight
-    // {
-    //     static const LimeLightCameraCreateInfo CameraOneCreateInfo
-    //     {
-    //         "limelight-one", // Limelight Name - REAR FACING
-    //         -0.230,   // X+ (Forward): Towards the front of the robot (in meters).
-    //         0.273, // Y+ (Right): Towards the right side of the robot (in meters).
-    //         0.441,  // Z+ (Up): Towards the top of the robot (in meters).
-    //         0,             // Roll (degrees)
-    //         28,              // Pitch (degrees)
-    //         180              // Yaw (degrees)
-    //     };
-    //     static const LimeLightCameraCreateInfo CameraTwoCreateInfo
-    //     {
-    //         "limelight-two", // Limelight Name - FRONT FACING
-    //         -0.103,   // X+ (Forward): Towards the front of the robot (in meters).
-    //         0.273,   // Y+ (Right): Towards the right side of the robot (in meters).
-    //         0.503,   // Z+ (Up): Towards the top of the robot (in meters).
-    //         90,             // Roll (degrees)
-    //         41,             // Pitch (degrees)
-    //         0              // Yaw (degrees)
-    //     };
-    // };
+    namespace Limelight
+    {
+        static const LimeLightCameraCreateInfo CameraOneCreateInfo
+        {
+            .LimelightName = "limelight-one",   // Limelight Name - REAR FACING
+            .ForwardOffset = -0.230,            // X+ (Forward): Towards the front of the robot (in meters).
+            .SideOffset = 0.273,                // Y+ (Right): Towards the right side of the robot (in meters).
+            .HeightOffset = 0.441,              // Z+ (Up): Towards the top of the robot (in meters).
+            .Roll = 0,                          // Roll (degrees)
+            .Pitch = 28,                        // Pitch (degrees)
+            .Yaw = 180                          // Yaw (degrees)
+        };
+        
+        static const LimeLightCameraCreateInfo CameraTwoCreateInfo
+        {
+            .LimelightName = "limelight-two",   // Limelight Name - FRONT FACING
+            .ForwardOffset = -0.103,            // X+ (Forward): Towards the front of the robot (in meters).
+            .SideOffset = 0.273,                // Y+ (Right): Towards the right side of the robot (in meters).
+            .HeightOffset = 0.503,              // Z+ (Up): Towards the top of the robot (in meters).
+            .Roll = 90,                         // Roll (degrees)
+            .Pitch = 41,                        // Pitch (degrees)
+            .Yaw = 0                            // Yaw (degrees)
+        };  
+    };
 
 };
+

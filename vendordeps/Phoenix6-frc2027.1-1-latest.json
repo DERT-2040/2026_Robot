@@ -1,5 +1,5 @@
 {
-    "fileName": "Phoenix6-frc2027.1-1-beta-1.json",
+    "fileName": "Phoenix6-frc2027.1-1-latest.json",
     "name": "CTRE-Phoenix (v6)",
     "version": "27.0.0-beta-1",
     "wpilibVersion": "2027.1-1",
@@ -12,7 +12,7 @@
         {
             "uuid": "e7900d8d-826f-4dca-a1ff-182f658e98af",
             "errorMessage": "Users cannot have both the replay and regular Phoenix 6 vendordeps in their robot program.",
-            "offlineFileName": "Phoenix6-replay-frc2027.1-1-beta-1.json"
+            "offlineFileName": "Phoenix6-replay-frc2027.1-1-latest.json"
         }
     ],
     "javaDependencies": [
